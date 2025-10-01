@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    Groceries for <%= category.name %>
+
+    <% groceries.forEach(grocery => { %>
+        <div>
+            <p>Name: <%= grocery.name %></p>
+            <p>Price: $<%= grocery.price %></p>
+            <p>Quantity: <%= grocery.quantity %></p>
+            <form method="POST" action="/categories/<%= grocery.category_id %>/groceries/<%= grocery.id %>/delete">
+                <button type="submit">Delete</button>
+            </form>
+
+            <form>
+                <button type="submit">Update</button>
+            </form>
+            <hr>
+        </div>
+    <% }) %>
+    <section>
+        <h2>Add New Grocery</h2>
+        <form method="POST" action="/categories/<%= categoryId %>/new">
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" name="name" id="name" required>
+            </div>
+            <div>
+                <label for="price">Price:</label>
+                <input type="number" step="0.01" name="price" id="price" required>
+            </div>
+            <div>
+                <label for="quantity">Quantity:</label>
+                <input type="number" name="quantity" id="quantity" required>
+            </div>
+            <button type="submit">Add Grocery</button>
+        </form>
+        <%- include("partials/errors.ejs") %>
+
+    </section>
+
+
+</body>
+</html>

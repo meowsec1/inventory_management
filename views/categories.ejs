@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    Home Page For Categories
+    <% categories.forEach(category => { %>
+    <div>
+        <a href="/categories/<%= category.id %>"><%= category.name %></a>
+        <form method="POST" action="/categories/<%= category.id %>/delete">
+            <button type="submit">Delete</button>
+        </form>
+
+    </div>
+    <% }) %>
+</body>
+</html>
